@@ -225,7 +225,7 @@ pre.cfg{width:100%;min-height:150px;font:12px/1.5 ui-monospace,Menlo,monospace}
   <h2>入力</h2>
   <div class="row top">
     <label class="col-full">姓名<input id="full" class="kanji" value="" placeholder="例 佐藤 太郎" autocomplete="off"></label>
-    <label class="col-full">読み<input id="yomi" value="" placeholder="例 さとう たろう（字ごとに「・」で区切れます：さ・とう た・ろう）" autocomplete="off"><span id="yomi-err" class="err" role="alert"></span></label>
+    <label class="col-full">読み<input id="yomi" value="" placeholder="例 さとう たろう" autocomplete="off"><span id="yomi-err" class="err" role="alert"></span></label>
     <label>生年月日<input id="birth" class="num" inputmode="numeric" placeholder="例 1985/7/13" autocomplete="off"></label>
     <label>出生時刻<input id="birthT" type="time"></label>
     <label>性別
@@ -247,17 +247,16 @@ pre.cfg{width:100%;min-height:150px;font:12px/1.5 ui-monospace,Menlo,monospace}
 <!-- ===== 法人鑑定 ===== -->
 <div id="t-houjin" class="tab-pane inactive">
 <section class="panel">
-  <h2>入力（法人・屋号）</h2>
+  <h2>入力</h2>
   <div class="row top">
-    <label class="col-full"><span id="hname-lbl">社名（法人格を除いた部分）</span><input id="hname" class="kanji" value="" placeholder="例 山田商事" autocomplete="off"></label>
-    <label>法人格<select id="hkaku"><option selected>株式会社</option><option value="有限会社">有限会社（2006年以降は新設不可）</option><option>合同会社</option><option>合資会社</option><option>合名会社</option><option>一般社団法人</option><option>一般財団法人</option><option>公益社団法人</option><option>公益財団法人</option><option>特定非営利活動法人</option><option>医療法人</option><option>医療法人社団</option><option>医療法人財団</option><option>社会福祉法人</option><option>学校法人</option><option>宗教法人</option><option>税理士法人</option><option>弁護士法人</option><option>司法書士法人</option><option>行政書士法人</option><option>社会保険労務士法人</option><option>監査法人</option><option value="">その他（法人格も社名欄に入力）</option><option value="__yago">なし（個人事業主の屋号・店名・商品名）</option></select></label>
-    <label id="hpos-lbl">法人格の位置<select id="hpos"><option value="pre">前（前株）</option><option value="post">後（後株）</option></select></label>
+    <label class="col-full"><span id="hname-lbl">社名</span><input id="hname" class="kanji" value="" placeholder="例 山田商事" autocomplete="off"></label>
+    <label>法人格<select id="hkaku"><option selected>株式会社</option><option>有限会社</option><option>合同会社</option><option>合資会社</option><option>合名会社</option><option>一般社団法人</option><option>一般財団法人</option><option>公益社団法人</option><option>公益財団法人</option><option>特定非営利活動法人</option><option>医療法人</option><option>医療法人社団</option><option>医療法人財団</option><option>社会福祉法人</option><option>学校法人</option><option>宗教法人</option><option>税理士法人</option><option>弁護士法人</option><option>司法書士法人</option><option>行政書士法人</option><option>社会保険労務士法人</option><option>監査法人</option><option value="">その他</option><option value="__yago">なし（屋号）</option></select></label>
+    <label id="hpos-lbl">法人格の位置<select id="hpos"><option value="pre">前</option><option value="post">後</option></select></label>
     <div class="actions">
-      <button class="primary" id="hgo">鑑定する</button>
+      <button class="primary" id="hgo">鑑定</button>
       <button class="reset" id="hreset" type="button">リセット</button>
     </div>
   </div>
-  <p class="sub" id="hnote">登記簿に記載された正式名称（法人格を含む）で鑑定します。法人格が前でも後でも、画数は同じです。</p>
 </section>
 <div id="hresult"></div>
 </div>
@@ -1785,11 +1784,8 @@ function bindHoujin(){
   const syncYago = ()=>{
     const y = document.getElementById('hkaku').value==='__yago';
     document.getElementById('hpos-lbl').style.display = y ? 'none' : '';
-    document.getElementById('hname-lbl').textContent = y ? '屋号・店名・商品名' : '社名（法人格を除いた部分）';
+    document.getElementById('hname-lbl').textContent = y ? '屋号' : '社名';
     document.getElementById('hname').placeholder = y ? '例 さくら工房' : '例 山田商事';
-    document.getElementById('hnote').textContent = y
-      ? '個人事業主の屋号・店名・商品名を、法人格を足さずに鑑定します。姓や「〇〇事務所」「〇〇商店」「〇〇室」などの業種名も含めて、実際に使う名称全体を入れてください（講義の例：「高田〇〇室」は姓と「室」を含めた全体で判定）。登記しないため、！や♡などの記号も画数の調整に使えます。'
-      : '登記簿に記載された正式名称（法人格を含む）で鑑定します。法人格が前でも後でも、画数は同じです。';
   };
   document.getElementById('hkaku').addEventListener('change', syncYago);
   for(const id of ['hkaku','hpos']) document.getElementById(id).addEventListener('change', run);
