@@ -109,9 +109,9 @@ ul.pl{margin:4px 0;padding-left:1.2em}
 .yy{font-size:20px;letter-spacing:.2em}
 .hidden{display:none}
 #tab-viewport{overflow:hidden;width:100%;position:relative}
-#tab-track{display:flex;width:300%;transform:translate3d(0%,0,0);will-change:transform;align-items:flex-start}
+#tab-track{display:flex;width:400%;transform:translate3d(0%,0,0);will-change:transform;align-items:flex-start}
 #tab-track.animating{transition:transform 0.28s cubic-bezier(0.22,1,0.36,1)}
-.tab-pane{width:33.333333%;flex:0 0 33.333333%;min-width:0;box-sizing:border-box}
+.tab-pane{width:25%;flex:0 0 25%;min-width:0;box-sizing:border-box}
 .tab-pane.inactive{height:0;overflow:hidden;visibility:hidden;pointer-events:none}
 .err{display:block;color:var(--bad);font-size:13px;line-height:20px;margin-top:2px;white-space:nowrap}
 .err:empty{display:none;height:0;margin:0}
@@ -123,6 +123,9 @@ ul.pl{margin:4px 0;padding-left:1.2em}
 .row.top #sex{width:7.5em}
 .row.top #zoku{width:7.5em}
 .row.top #honmei{width:8.5em}
+.row.top #hname{width:16em}
+.row.top #hkaku{width:12em}
+.row.top #hpos{width:9em}
 details{margin:6px 0}
 summary{cursor:pointer;color:var(--accent)}
 pre.cfg{width:100%;min-height:150px;font:12px/1.5 ui-monospace,Menlo,monospace}
@@ -130,6 +133,7 @@ pre.cfg{width:100%;min-height:150px;font:12px/1.5 ui-monospace,Menlo,monospace}
 @media (max-width:640px){
   header{padding:12px 14px 0}
   nav{padding:0 14px}
+  nav button{padding:10px 8px}
   main{padding:12px 14px}
   section.panel{padding:14px 12px}
   input.kanji{width:100%}
@@ -204,7 +208,8 @@ pre.cfg{width:100%;min-height:150px;font:12px/1.5 ui-monospace,Menlo,monospace}
 <body>
 <header><h1>姓名鑑定</h1><div class="theme" id="theme"><button data-m="auto">自動</button><button data-m="light">ライト</button><button data-m="dark">ダーク</button></div></header>
 <nav id="tabs">
-  <button data-t="kantei" class="on">鑑定</button>
+  <button data-t="kantei" class="on">個人鑑定</button>
+  <button data-t="houjin">法人・屋号</button>
   <button data-t="search">字典検索</button>
   <button data-t="kaku">画数の深義</button>
 </nav>
@@ -218,7 +223,7 @@ pre.cfg{width:100%;min-height:150px;font:12px/1.5 ui-monospace,Menlo,monospace}
   <h2>入力</h2>
   <div class="row top">
     <label class="col-full">姓名<input id="full" class="kanji" value="" placeholder="例 佐藤 太郎" autocomplete="off"></label>
-    <label class="col-full">読み<input id="yomi" value="" placeholder="例 さとう たろう" autocomplete="off"><span id="yomi-err" class="err" role="alert"></span></label>
+    <label class="col-full">読み<input id="yomi" value="" placeholder="例 さとう たろう（字ごとに「・」で区切れます：さ・とう た・ろう）" autocomplete="off"><span id="yomi-err" class="err" role="alert"></span></label>
     <label>生年月日<input id="birth" class="num" inputmode="numeric" placeholder="例 1985/7/13" autocomplete="off"></label>
     <label>出生時刻<input id="birthT" type="time"></label>
     <label>性別
@@ -235,6 +240,24 @@ pre.cfg{width:100%;min-height:150px;font:12px/1.5 ui-monospace,Menlo,monospace}
   </div>
 </section>
 <div id="result"></div>
+</div>
+
+<!-- ===== 法人鑑定 ===== -->
+<div id="t-houjin" class="tab-pane inactive">
+<section class="panel">
+  <h2>入力（法人・屋号）</h2>
+  <div class="row top">
+    <label class="col-full"><span id="hname-lbl">社名（法人格を除いた部分）</span><input id="hname" class="kanji" value="" placeholder="例 山田商事" autocomplete="off"></label>
+    <label>法人格<select id="hkaku"><option selected>株式会社</option><option value="有限会社">有限会社（2006年以降は新設不可）</option><option>合同会社</option><option>合資会社</option><option>合名会社</option><option>一般社団法人</option><option>一般財団法人</option><option>公益社団法人</option><option>公益財団法人</option><option>特定非営利活動法人</option><option>医療法人</option><option>医療法人社団</option><option>医療法人財団</option><option>社会福祉法人</option><option>学校法人</option><option>宗教法人</option><option>税理士法人</option><option>弁護士法人</option><option>司法書士法人</option><option>行政書士法人</option><option>社会保険労務士法人</option><option>監査法人</option><option value="">その他（法人格も社名欄に入力）</option><option value="__yago">なし（個人事業主の屋号・店名・商品名）</option></select></label>
+    <label id="hpos-lbl">法人格の位置<select id="hpos"><option value="pre">前（前株）</option><option value="post">後（後株）</option></select></label>
+    <div class="actions">
+      <button class="primary" id="hgo">鑑定する</button>
+      <button class="reset" id="hreset" type="button">リセット</button>
+    </div>
+  </div>
+  <p class="sub" id="hnote">登記簿に記載された正式名称（法人格を含む）で鑑定します。法人格が前でも後でも、画数は同じです。</p>
+</section>
+<div id="hresult"></div>
 </div>
 
 <!-- ===== 字典検索 ===== -->
@@ -362,6 +385,8 @@ const KYOSOU = [
   ['未','any',null,'木に余分な枝が生えて先が見えない。「お先真っ暗」で、将来性が途中で途絶する。'],
   ['虎','any',null,'動物名は人間に比べて寿命が短く粗野。短命・粗野な運気を引き、生活が荒廃する。'],
   ['馬','any',null,'動物名は人間に比べて寿命が短く粗野。短命・粗野な運気を引き、生活が荒廃する。'],
+  ['獅','any',null,'動物名は人間に比べて寿命が短く粗野。短命・粗野な運気を引き、生活が荒廃する。'],
+  ['奏音','name',null,'音を奏でる意から「騒音」と読み下せる。年中やかましい対人トラブルを引き、落ち着いて物事を成就できない。'],
   ['福','any',null,'幸福や財宝を直接表す文字。名前の器を超えて負の強烈な反動を招き、破滅する。'],
   ['富','any',null,'幸福や財宝を直接表す文字。名前の器を超えて負の強烈な反動を招き、破滅する。'],
   ['宝','any',null,'幸福や財宝を直接表す文字。名前の器を超えて負の強烈な反動を招き、破滅する。'],
@@ -721,7 +746,20 @@ const SOUND_HEAD = [
   ['あい','「哀しみ」「悲哀」の音と同調し、愛情の問題での波乱、失意、悲しみの多い人生になりやすい。'],
 ];
 const isKanaOnly = s => /^[ぁ-ゟァ-ヿー]+$/.test(s);
-function judgeSound(yomi, meiChars, yomiSei, meiStr){
+// 字ごとの読み（ブロック）に分ける。「・」で区切ってあればそれを使う。区切りが無くても、漢字が1字だけなら、仮名の部分を除いた残りをその字の読みとする
+function readingBlocks(str, reading, segs){
+  const cs=[...(str||'')]; if(!cs.length || !reading) return null;
+  if(segs && segs.length>1) return segs.length===cs.length ? cs.map((c,i)=>({c,r:segs[i]})) : null;
+  const isK = c=>/^[ぁ-ゟァ-ヿー]$/.test(c);
+  const ks = cs.map((c,i)=>isK(c)?-1:i).filter(i=>i>=0);
+  if(ks.length===0) return kata2hira(cs.join(''))===reading ? cs.map(c=>({c,r:kata2hira(c)})) : null;
+  if(ks.length>1) return null;
+  const pre=kata2hira(cs.slice(0,ks[0]).join('')), suf=kata2hira(cs.slice(ks[0]+1).join(''));
+  if(!reading.startsWith(pre) || !reading.endsWith(suf) || reading.length<=pre.length+suf.length) return null;
+  const mid=reading.slice(pre.length, reading.length-suf.length);
+  return cs.map((c,i)=>({c, r: i<ks[0]?kata2hira(c) : i>ks[0]?kata2hira(c) : mid}));
+}
+function judgeSound(yomi, meiChars, yomiSei, meiStr, seiStr, segSei, segMei){
   const items=[];
   const kanaName = isKanaOnly(meiStr||'') ? kata2hira(meiStr) : '';     // 名をひらがなで表記している場合
   const reading = yomi || kanaName;
@@ -739,11 +777,19 @@ function judgeSound(yomi, meiChars, yomiSei, meiStr){
   const head = SOUND_HEAD.find(([h])=>reading===h);   // 名前全体の呼び名が一致したときだけ当てる（ひろみつ・ひろみち等には当てない）
   if(head) items.push({st:head[2]||'bad',t:`名の音「${head[0]}」`,d:head[1]});
   if(yomiSei){
-    const K=[...yomiSei].filter(c=>c!=='ー'), M=[...reading].filter(c=>c!=='ー');
-    const rep_=[];
-    if(K.length&&M.length && K[0]===M[M.length-1]) rep_.push(`姓の最初の音「${K[0]}」と名の最後の音「${M[M.length-1]}」`);
-    if(rep_.length) items.push({st:'bad',t:'同一音の重複',d:`${rep_.join('、')}が同じ音です。姓と名にまたがって同じ音が反復する構造は、同じ苦労や失敗を繰り返す凶名とされます。`});
-    else items.push({st:'good',t:'同一音の重複',d:'姓と名にまたがる同じ音の反復は見当たりません。'});
+    // 講義：ひらがなをバラバラにせず、字（ブロック）の読みの単位で、姓の字と名の字のすべての組み合わせを比べる。姓の中・名の中だけの繰り返しは問わない
+    // 仮名が2字以上続く部分は、1字ずつに加えて、まとまり全体も1つの字として比べる（テキストの例：「花岡 はな」は花（はな）とはな、「増子 まこ」は子（こ）とこ、が重複）
+    const withRuns = B => { if(!B) return B; const out=[...B]; let run=[];
+      const flush=()=>{ if(run.length>1) out.push({c:run.map(x=>x.c).join(''), r:run.map(x=>x.r).join('')}); run=[]; };
+      for(const x of B){ if(/^[ぁ-ゟァ-ヿ]$/.test(x.c)) run.push(x); else flush(); } flush(); return out; };
+    const BS=withRuns(readingBlocks(seiStr, yomiSei, segSei)), BM=withRuns(readingBlocks(meiStr, reading, segMei));
+    if(!BS || !BM) items.push({st:'none',t:'同一音の重複',d:'字ごとの読みが分からないため、調べていません。読みを字ごとに「・」で区切って入力してください（例 かん・ざき かん・た・ろう）。'});
+    else {
+      const rep_=[];
+      for(const a of BS) for(const b of BM) if(a.r && a.r===b.r) rep_.push(`姓の「${a.c}（${a.r}）」と名の「${b.c}（${b.r}）」`);
+      if(rep_.length) items.push({st:'bad',t:'同一音の重複',d:`${[...new Set(rep_)].join('、')}が同じ音です。姓と名にまたがって同じ音が反復する構造は、同じ苦労や失敗を繰り返す凶名とされます。`});
+      else items.push({st:'good',t:'同一音の重複',d:'姓と名にまたがって、同じ読みの字はありません（字の単位で比べています。「池田 啓子」の「け」と「けい」のように、字の一部だけが重なるのは重複にしません）。'});
+    }
   }
   if(!kanaName){
     const al = alignReading(reading, meiChars);
@@ -1084,8 +1130,10 @@ function render(){
   const parts_ = document.getElementById('full').value.trim().split(/[\s\u3000]+/).filter(Boolean);
   const seiStr = parts_[0]||'', meiStr = parts_.slice(1).join('');
   const yp = kata2hira(document.getElementById('yomi').value.trim()).split(/[\s\u3000]+/).filter(Boolean);
-  const yomiSei = yp.length>=2 ? yp[0] : '';
-  const yomi = yp.length>=2 ? yp.slice(1).join('') : (yp[0]||'');
+  const segSei = yp.length>=2 ? yp[0].split('・').filter(Boolean) : [];
+  const segMei = (yp.length>=2 ? yp.slice(1).join('') : (yp[0]||'')).split('・').filter(Boolean);
+  const yomiSei = segSei.join('');                 // 字ごとの区切り「・」は、ほかの判定では使わない
+  const yomi = segMei.join('');
   const zt = document.getElementById('zoku').value.trim();
   // 続柄 → 男子の順位（1＝長男、2＝次男、3＝三男…）。読み取れないときは0（判定しない）
   // 女子（長女・次女・三女…）も同じ階層まで入力できるが、資料に女子の順位の規則が無いため、順位の判定はしない
@@ -1147,7 +1195,7 @@ function render(){
 
   /* --- 手順2 三大原則 --- */
   const shape0 = judgeShape(sei, mei, STATE.flags, null);
-  const sound = judgeSound(yomi, mei, yomiSei, meiStr);
+  const sound = judgeSound(yomi, mei, yomiSei, meiStr, seiStr, segSei, segMei);
   const grp = items => items.some(i=>i.st==='bad')?'bad':items.some(i=>i.st==='warn')?'warn':items.every(i=>i.st==='none')?'none':'good';
   const gogyo = judgeGogyo(all, sei.length);
   const inyou = judgeInyou(seiN, meiN, honmei, STATE.flags);
@@ -1418,7 +1466,7 @@ function labelTables(root){
     t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{ if(hs[i]) td.setAttribute('data-label',hs[i]); }));
   });
 }
-for(const id of ['result','qres','kres']){ const el=document.getElementById(id); if(el) new MutationObserver(()=>labelTables(el)).observe(el,{childList:true}); }
+for(const id of ['result','hresult','qres','kres']){ const el=document.getElementById(id); if(el) new MutationObserver(()=>labelTables(el)).observe(el,{childList:true}); }
 /* 読みの自動入力：漢字を日本語入力（IME）で打つとき、変換前のかな（読み）を覚えて、読みの欄に入れる */
 const AUTOKANA = {pairs:{}, seq:{}, n:0, last:'', manual:false};
 /* 調査用：URLの末尾に ?debug=1 を付けると、日本語入力のイベントの記録を画面の下に出す */
@@ -1502,14 +1550,14 @@ if(/[?&]debug=1/.test(location.search)){
   });
   full.addEventListener('input',e=>{ if(!e.isComposing) fill(); });
   // 読みの欄は、ひらがなに固定する（カタカナ・半角カナは、ひらがなに直す）
-  const toHira=v=>v.normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[^ぁ-ゖー ]/g,'');   // ひらがな・長音・空白以外（漢字など）は取り除く
+  const toHira=v=>v.normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[^ぁ-ゖー・ ]/g,'');   // ひらがな・長音・「・」・空白以外（漢字など）は取り除く
   const errEl=document.getElementById('yomi-err'); let errTm=null;
   const showErr=m=>{ errEl.textContent=m; clearTimeout(errTm); errTm=setTimeout(()=>{ errEl.textContent=''; },4000); };
   const hiraFix=()=>{ const v=yomi.value, h=toHira(v); if(h!==v){
       const p=yomi.selectionStart, same=h.length===v.length; yomi.value=h; try{ const q=same?p:h.length; yomi.setSelectionRange(q,q); }catch(e){}
       // 全角・半角のカナを直しただけならエラーにしない。漢字・英数字などを取り除いたときだけ知らせる
       const keep=x=>x.normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
-      if(keep(v).replace(/[^ぁ-ゖー ]/g,'').length!==keep(v).length) showErr('ひらがなで入力してください');
+      if(keep(v).replace(/[^ぁ-ゖー・ ]/g,'').length!==keep(v).length) showErr('ひらがなで入力してください');
     } };
   yomi.addEventListener('input',e=>{ AUTOKANA.manual = yomi.value.trim()!==''; if(!e.isComposing) hiraFix(); });
   yomi.addEventListener('compositionend',e=>{
@@ -1552,6 +1600,202 @@ document.getElementById('go').addEventListener('click',()=>{ syncHonmei(); STATE
 for(const id of ['full','yomi','zoku','birth']) document.getElementById(id).addEventListener('keydown',e=>{ if(e.isComposing||e.keyCode===229) return; if(e.key==='Enter'){ syncHonmei(); STATE.ov={n:{},sel:{}}; render(); }});
 for(const id of ['zoku','honmei','sex']) document.getElementById(id).addEventListener('change',render);
 for(const id of ['birth','birthT']) document.getElementById(id).addEventListener('change',()=>{ const b=parseBirth(); if(b) document.getElementById('honmei').value=STARS[kigaku(b).hon]; render(); });
+
+/* ================= 法人鑑定（社名） ================= */
+// Googleドキュメント「法人における姓名鑑定の理論と実務応用完全ガイド」の後半（『鑑定ハンドブック』に基づく判定基準）による。
+// 法人名には姓と名の区別がないため、陰陽の配列・五行の接続・天地の配合は見ない。
+// 見るのは、総画数（法人格を含む登記名の合計）が社名の吉数か、五行が「火と水だけ」でないか、字義（注意として出す）。
+const HOUJIN_KAKU = ['株式会社','有限会社','合同会社','合資会社','合名会社','一般社団法人','一般財団法人','公益社団法人','公益財団法人','特定非営利活動法人','医療法人','医療法人社団','医療法人財団','社会福祉法人','学校法人','宗教法人','税理士法人','弁護士法人','司法書士法人','行政書士法人','社会保険労務士法人','監査法人'];
+const SHAMEI_KICHI = new Set([1,3,5,11,13,15,21,23,31,33,37,38,41,47,48,51,67,68,73,81]);   // 社名・商品名で吉となる総画数
+// テキスト記載の記号の画数。個人名では記号で画数は変わらないが、社名・商品名では実際に画数が増える
+const SYMBOL_STROKE = {'.':1,'．':1,'・':1,'･':1,'-':1,'‐':1,'=':2,'＝':2,'&':1,'＆':1,'!':2,'！':2,'?':2,'？':2,
+  '☆':1,'♡':2,'★':10,'✡':6,'@':2,'＠':2,'「':2};
+const TOUKI_SYMBOL = new Set(['.','．','・','･','-','‐','&','＆',"'",'’',',','，']);   // 商業登記で使える記号（' と , はテキストに画数の記載がない）
+let HSTATE = {ov:{n:{},sel:{}}};
+// 合計が81画を超えたら80を引く（81を引くのは誤り）。161画を超えるときは、81画以下になるまで繰り返す
+const houjinFold = v => { let s=v; while(s>81) s-=80; return s; };
+function lookupHoujin(str){
+  return lookupChars(str).map(c=>{
+    if(!c.list.length && SYMBOL_STROKE[c.ch]!=null) c.list=[{c:c.ch,k:'',n:SYMBOL_STROKE[c.ch],g:'',m:'',y:'',a:'',p:0,f:0,sym:1}];
+    return c;
+  });
+}
+function computeHoujin(name, kaku, pos, ov){
+  const nm = lookupHoujin(name), kk = lookupHoujin(kaku);
+  nm.forEach(c=>c.part='name'); kk.forEach(c=>c.part='kaku');
+  const all = pos==='post' ? [...nm, ...kk] : [...kk, ...nm];
+  all.forEach((c,i)=>{
+    c.idx=i;
+    if(ov.sel[i]!=null) c.sel=ov.sel[i];
+    const e=c.list[c.sel]||null; c.entry=e;
+    c.n = (ov.n[i]!=null && ov.n[i]!=='') ? Number(ov.n[i]) : (e? e.n : null);
+  });
+  return {nm, kk, all};
+}
+function renderHoujin(){
+  const box = document.getElementById('hresult');
+  const name = document.getElementById('hname').value.replace(/[\s　]+/g,'');   // 空白は数えない
+  const kakuSel = document.getElementById('hkaku').value;
+  const yago = kakuSel==='__yago';                 // 個人事業主の屋号・店名・商品名（法人格を足さない。登記しないので記号の制限もない）
+  const kaku = yago ? '' : kakuSel;
+  const pos = document.getElementById('hpos').value;
+  const NM = yago ? '屋号' : '社名';
+  if(!name){ box.innerHTML=''; return; }
+  const {nm, kk, all} = computeHoujin(name, kaku, pos, HSTATE.ov);
+  const touki = pos==='post' ? name+kaku : kaku+name;
+  const kindOf = e => !e ? '' : e.sym ? '記号' : e.alpha ? (e.alpha==='0'?'数字':'英字') : e.kana ? '仮名' : `p.${e.p}`;
+  const dupKaku = HOUJIN_KAKU.filter(k=>name.includes(k));
+
+  let h = `<section class="panel"><h2>手順1　${yago?'屋号':'登記名'}を辞典で分析する</h2>
+   <p>鑑定する名称：<b>${esc(touki)}</b>${yago?'　<span class="sub">（屋号・店名・商品名。法人格は足しません）</span>':''}</p>
+   ${dupKaku.length?`<p>${tag('warn','社名欄に法人格が入っています')} 「${esc(dupKaku.join('・'))}」が社名欄にあります。${kaku?'法人格は選択欄で選んでいるので、社名欄からは外してください（二重に数えています）。':''}</p>`:''}
+   ${!kaku&&!yago?`<p class="sub">法人格を「その他」にしています。社名欄に、法人格を含めた登記上の正式名称を入れてください。</p>`:''}
+   <table><thead><tr><th>字</th><th>区分</th><th>鑑定字</th><th>画数</th><th>五行</th><th>辞典</th></tr></thead><tbody>`;
+  for(const c of all){
+    const e = c.entry;
+    let sel = '';
+    if(c.list.length>1) sel = `<br><select data-hsel="${c.idx}">${c.list.map((x,i)=>`<option value="${i}" ${i===c.sel?'selected':''}>${x.n}画（${esc(x.c)}${x.k?' / '+esc(x.k):''}）p.${x.p}</option>`).join('')}</select>`;
+    h += `<tr><td class="ch">${esc(c.ch)}</td><td>${c.part==='kaku'?'法人格':NM}</td>
+      <td>${e&&e.k? esc(e.k):'<span class="sub">同じ字</span>'}</td>
+      <td><input class="num" type="number" min="1" max="40" data-hn="${c.idx}" value="${c.n??''}">${e&&e.f?'<br>'+tag('warn','要確認'):''}${e?'':'<br>'+tag('bad','辞典に無い')}${sel}</td>
+      <td>${e&&e.g? tag('none',e.g):'<span class="sub">-</span>'}</td>
+      <td class="sub">${kindOf(e)}</td></tr>`;
+  }
+  h += `</tbody></table>`;
+  if(all.some(c=>c.n==null)){
+    h += `<p>${tag('bad','画数が未確定の字があります')} 表の「画数」欄に入力すると、判定が進みます。記号は、テキストに画数の記載があるもの（・ . ― = & ! ? ☆ ♡ ★ ✡ @ 「）だけを自動で数えます。</p></section>`;
+    box.innerHTML = h; bindHoujin(); return;
+  }
+  const sumN = a => a.reduce((s,c)=>s+c.n,0);
+  const nameN = sumN(nm), kakuN = sumN(kk), total = nameN+kakuN, n = houjinFold(total), base = KAKU_BY[n];
+  const subtract = Math.ceil(Math.max(0,total-81)/80);
+  h += `<h3>総画</h3><p>${NM} ${nameN}画${kk.length?`　＋　法人格「${esc(kaku)}」 ${kakuN}画`:''}　＝　<b>${total}画</b></p>
+   ${total>81?`<p>81画を超えるので、80を引いて判定します：${total}${'－80'.repeat(subtract)}　＝　<b>${n}画</b><br><span class="sub">姓名の数理は81画までで、81画を超えると1画に戻ります。そのため、合計から「80」を引きます（81を引くのは誤り）。</span></p>`:''}
+   </section>`;
+
+  /* --- 判定 --- */
+  // 1 総画数
+  const kichi = SHAMEI_KICHI.has(n);
+  const kNotes = [];
+  if(n===59) kNotes.push('会社名・屋号として最も不向きな数です（鑑定ハンドブック「画数の深義」）。臆病で保守的な経営姿勢に陥りやすく、進取の気概に乏しいために同業より遅れをとります。外からの被害にも弱く、後継者の育成や事業の継承が途切れ、最後は事業が寸断・崩壊しやすいとされます。社名の変更（選名）を検討する数です。');
+  else if(n===32) kNotes.push('古来、高貴な格を持つ数ですが、社名の吉数には入っていません。基盤の弱い会社や庶民が使うと、格の高さに耐えきれず位負けし、原因のはっきりしない不調を招きやすいとされます。');
+  else if(!kichi && GCLS[base.g]==='good') kNotes.push(`個人名では${GLAB[base.g]}の数ですが、社名の吉数には入っていません。法人名は陰陽の配列や五行の接続を見ないぶん、総画数の比重が大きくなり、個人名では良い画数でも社名には不向きとされます。`);
+  else if(!kichi) kNotes.push('社名の吉数に入っていない数です。法人名は陰陽の配列や五行の接続を見ないぶん、総画数の吉凶が判定のほとんどを占めます。');
+  if(n===53) kNotes.push('自力炎上の数。自力の力と実行力はあるが、生涯、困難から離れないとされ、屋号・社名では避ける数に挙げられています。');
+  if(n===71) kNotes.push('個人名なら使えることもある数ですが、屋号・法人名としては不適切とされます。');
+  if(n===21) kNotes.push('起業家精神を研ぎ澄まし、激しい競争の中でも、何度でも業界のトップを取りにいく強い牽引力の数です。主力事業名やブランド名にも向きます。');
+  if(n===11) kNotes.push('着実に成果を生み出し、揺るがない事業基盤を築く数です。創業や第二創業の社名、新規事業のブランド名に勧められます。');
+  // 2 五行（社名の部分。法人格の字はどの会社にも共通のため、判定には入れない）
+  const gset = [...new Set(nm.map(c=>c.entry&&c.entry.g).filter(Boolean))];
+  const kkG = [...new Set(kk.map(c=>c.entry&&c.entry.g).filter(Boolean))];
+  const onlyFW = gset.length>0 && gset.every(g=>g==='火'||g==='水');
+  // 講義：「五行も基本的には2つ以上ね、3つ揃ってれば全然問題ない」。一種類だけ（金だけ等）は不可とは明言されていないため、凶にせず注意とする
+  const oneGyo = gset.length===1 && !onlyFW;
+  // 講義：「火水とか水火とか火火以外だったら何でもいい」。五行が一種類だけ（金だけ等）でも、火と水だけでなければ問題ない
+  // 3 字義（個人名の凶相文字の表で照らし、注意として出す）
+  const imi = []; const seenPat = new Set();
+  for(const [pat,pos_,,note] of KYOSOU){
+    if(pos_!=='any' || seenPat.has(pat) || !name.includes(pat)) continue;
+    seenPat.add(pat); imi.push({t:`凶相文字「${pat}」`, d:note});
+  }
+  for(const ch of new Set([...name])){ const d=DUAL[ch]; if(d) imi.push({t:`「${ch}」は薬にも毒にもなる字`, d:`${d[0]}整っていれば：${d[1]}　崩れていれば：${d[2]}`}); }
+  // 4 記号
+  const syms = [...new Set(nm.filter(c=>c.entry&&c.entry.sym).map(c=>c.ch))];
+  const ngSym = kaku ? [...new Set([...name].filter(ch=>!TOUKI_SYMBOL.has(ch) && SYMBOL_STROKE[ch]!=null))] : [];
+
+  const badT = [];
+  if(!kichi) badT.push(`総画数（${n}画）`);
+  if(onlyFW) badT.push('五行（火と水だけ）');
+  const verdict = `<div class="verdict ${badT.length?'bad':'good'}">
+   <div><div class="lbl">${NM}の判定　${esc(touki)}</div><div class="big">${badT.length?'凶名':'正名'}</div></div>
+   <div class="why">${badT.length?`凶に当たった項目：<b>${esc(badT.join('、'))}</b>`:`総画数（${n}画）は${NM}の吉数で、五行も「火と水だけ」ではありません。`}
+   ${oneGyo?`<br>${tag('warn','注意')} 五行が一種類だけです（判定には入れていません）。`:''}
+   ${ngSym.length?`<br>${tag('warn','注意')} 商業登記では使えない記号（${esc(ngSym.join(' '))}）が入っています。`:''}</div>
+  </div>`;
+
+  const card = (ttl, tg, body) => `<div class="card"><div class="hd"><span class="ttl">${ttl}</span>${tg}</div>${body}</div>`;
+  h += `<section class="panel"><h2>手順2　${NM}を判定する</h2><div class="grid">`;
+  h += card(`1　総画数（${NM}の吉数か）`, stTag(kichi?'good':'bad'),
+    `<p><b>${n}画　${esc(base.l)}</b>　<span class="sub">（画数の深義の区分：${GLAB[base.g]}）</span></p>
+     <p class="sub">${esc(base.t)}</p>
+     ${kNotes.map(x=>`<p>${esc(x)}</p>`).join('')}
+     <p class="sub">社名・屋号・商品名の吉数：${[...SHAMEI_KICHI].join('・')}画。陰陽の配列や天地の配合を見ず、五行の縛りも緩いため、「99％が画数」と言われるほど画数の影響が強く出ます。</p>`);
+  const gBody = !gset.length ? '<p>五行を持つ字がありません（記号・「ン」だけなど）。</p>'
+    : onlyFW ? `<p>${NM}の五行が「${esc(gset.join('・'))}」だけです。社名・屋号・商品名では、火と水の五行だけで構成された名前は避けなければなりません。木・土・金のいずれかの五行の字を、ひとつでも入れれば解消します。</p>`
+    : oneGyo ? `<p>${NM}の五行が「${esc(gset[0])}」の一種類だけです。講義では「五行も基本的には2つ以上、3つ揃っていれば全然問題ない、火水・水火・火火以外だったら何でもいい」とされています。一種類だけを不可とする明文はないため凶にはしませんが、「基本的には2つ以上」に届いていません。別の五行の字を一つ入れると、基準を満たします。</p>`
+    : `<p>${NM}の五行は「${esc(gset.join('・'))}」です。火と水以外の五行（木・土・金）が入り、2種類以上あるので、問題ありません。講義では「基本的には2つ以上、3つ揃っていれば全然問題ない」とされています。</p>`;
+  h += card('2　五行（火と水だけでないか）', stTag(!gset.length?'none':onlyFW?'bad':oneGyo?'warn':'good'),
+    gBody + `<p class="sub">${yago?'':'五行は、法人格を除いた社名の部分で見ています（法人格の字はどの会社にも共通のため）。'}${kkG.length?`法人格「${esc(kaku)}」の五行は${esc(kkG.join('・'))}です。`:''}漢字の五行は、漢音（音読み）の頭の音で決まります。${NM}では、字と字の五行の接続（火－水など）は見ません。</p>`);
+  h += card('参考　字義（個人名の凶相文字）', tag('none','参考'),
+    (imi.length
+      ? `<ul class="pl">${imi.map(i=>`<li>${tag('none','参考')} <b>${esc(i.t)}</b><br><span class="sub">${esc(i.d)}</span></li>`).join('')}</ul>`
+      : '<p>個人名の凶相文字の表に挙がった字は見当たりません。</p>')
+    + `<p class="sub">講義・テキストでは、${NM}で見るのは画数と「火と水だけ」の五行のみで、個人名の凶相文字を${NM}に当てはめる規則はありません（「花」は物の名前でも問題が出る、という口頭の言及があるだけです）。判定には入れず、参考として出しています。</p>`);
+  if(syms.length) h += card('記号', stTag(ngSym.length?'warn':'good'),
+    `<p>記号「${esc(syms.join(' '))}」を画数に数えています。個人名では点や丸を足しても画数は変わりませんが、社名・商品名では、中黒（・）などを入れると実際に画数が増えます。</p>
+     ${ngSym.length?`<p>${tag('warn','注意')} 「${esc(ngSym.join(' '))}」は商業登記で使えない記号です。会社名は、登記できる文字・記号（中黒・ピリオド・ハイフン・&・アポストロフィー・コンマ）の範囲で調整してください。</p>`:''}`);
+  h += card(`${yago?'屋号':'法人名'}では見ない項目`, tag('none','対象外'),
+    `<ul class="pl">
+      <li><b>陰陽の配列</b>　${yago?'屋号':'法人名'}には姓と名の区別がないため、個人名で見る陰陽の並び（大ばさみ・偏りなど）は当てはめません。</li>
+      <li><b>五行の接続</b>　個人名で大凶とされる人格・地格の接続部の「火－火」「水－水」「火－水」「水－火」は、社名・商品名では問題にしません。</li>
+      <li><b>天地の配合</b>　姓と名の区別がないため、天数・地数の配合は見ません。</li>
+     </ul><p class="sub">見ない項目があるぶん、${NM}では総画数の比重が大きくなります。</p>`);
+  h += `</div></section>`;
+
+  // 総合評価
+  if(badT.length){
+    h += `<section class="panel"><h2>総合評価（凶名）：凶の解説</h2><ul class="pl">
+      ${!kichi?`<li>${tag('bad','凶')} <b>総画数　${n}画（${esc(base.l)}）</b><br><span class="sub">${esc(base.t)}</span>${kNotes.length?`<br><span class="sub">${esc(kNotes.join(''))}</span>`:''}</li>`:''}
+      ${onlyFW?`<li>${tag('bad','凶')} <b>五行が火と水だけ</b><br><span class="sub">火と水は打ち消し合う組み合わせで、ほかの五行の支えがないと、社名として避けるべき形になります。</span></li>`:''}
+     </ul>
+     <p>${yago?'屋号':'社名'}は、方位や家相から入ってくる運気を受け止め、蓄えて増やす「器」とされます。器に欠陥があると、吉方位や良い家相の力を受け止めきれず、業績の伸び悩みや思いがけない摩擦が出やすくなります。${yago?'屋号は登記しない自己申告の名称なので、確定申告書に記載する屋号を、整えた名前に変えることができます。':'登記名を変えられない場合でも、法人格を含めた登記名が判定の基準です（登記されない屋号だけを整えても、登記名の作用は変わりません）。'}</p>
+     <p class="sub">起こりやすいことは、講義資料にある象意をまとめたもので、必ず起こるという意味ではありません。</p></section>`;
+  } else {
+    h += `<section class="panel"><h2>総合評価（正名）：整っている点</h2><ul class="pl">
+      <li>${tag('good','吉')} <b>総画数　${n}画（${esc(base.l)}）</b><br><span class="sub">${esc(base.t)}</span>${kNotes.length?`<br><span class="sub">${esc(kNotes.join(''))}</span>`:''}</li>
+      ${gset.length?`<li>${tag('good','吉')} <b>五行（${esc(gset.join('・'))}）</b><br><span class="sub">火と水だけの構成ではなく、${NM}として避ける形に当たりません。</span></li>`:''}
+     </ul>
+     <p>${yago?'屋号':'社名'}は、方位や家相から入ってくる運気を受け止め、蓄えて増やす「器」とされます。器が整っていると、外から入る発展の力をそのまま受け止めやすくなります。そのうえで、経営者の心がけと行い（内容）が形式に伴うことで、作用が現実のものになります。</p></section>`;
+  }
+  // あわせて見ること
+  if(yago) h += `<section class="panel"><h2>個人事業主の屋号で気をつけること</h2><ul class="pl">
+    <li><b>屋号の力は法人より弱い</b>　個人事業主は登記による法人格を持たないため、鑑定上も実体がないものと見なされ、法人と比べると屋号の力は弱く、事業として大きく発展しにくいとされます。そのぶん、事業主本人の名前の影響を強く受けます。</li>
+    <li><b>事業主本人の名前</b>　表に出て活動し、名前が多くの人に知られる立場になるほど、名前の持つ気の影響は強くなります。事業の規模が小さいうちは本人の名前の凶作用（天地同数など）は表に出にくいものの、年商が1億円を超える、法人化する、公的な肩書きを持つといった段階で、外部を巻き込む大きなトラブルに発展しやすくなります。本人の名前は「個人鑑定」タブで鑑定してください。結果が良くない場合も、戸籍を変えずに、整えたビジネスネーム（選名）を名刺・SNS・対外的な活動で名乗ることで、良い働きを引き出せるとされます。</li>
+    <li><b>開業届と屋号の順序</b>　開業届は手続き上の区分で、気学上はあまり関係しません。良い屋号が決まるまで時間がかかるときは、先に個人の名前で開業届（青色申告の届出など）を出し、決めた屋号は、後から確定申告書に記載する進め方が勧められています。</li>
+    <li><b>整えた屋号を安易に戻さない</b>　一度整えた吉相の屋号を、根拠なく変えたり、以前の凶相の名前に戻したりすると、名前による運気の底上げから外れ、数年で業績が急に落ちる例があるとされます。業績が戻った後も、屋号を保ちながら、決算書の確認と実務の改善を続けることが大切です。</li>
+   </ul><p class="sub">資料には、屋号と事業主本人の名前や、本命星・月命星との相性の規則はありません。屋号は、店名・商品名・会社名と同じ基準で判定しています。事業主の本命星を使うのは、事務所・店舗を出す方位と時期を見るときです（講義：このときは本命星だけを見て、月命星は見なくてよい）。</p></section>`;
+  if(!yago) h += `<section class="panel"><h2>あわせて見ること：代表者・役員の名前</h2><ul class="pl">
+    <li><b>代表者本人の姓名</b>　社名の器が整っていても、経営者の名前に構造の欠陥（縛り・大ばさみ・中断・巻き直し、陰陽の偏りなど）があると、事業の中断や板挟み、決定的な場面でのつまずきとして出やすいとされます。「個人鑑定」タブで鑑定してください。</li>
+    <li><b>天地同数・姓名同数の人</b>　役員や対等なパートナーとして組むと、対立や大きなトラブルを起こしやすいとされます。社長秘書や側近に天地同数の人を置くと、トップと張り合い、離反や背信につながりやすいとされます。</li>
+    <li><b>露出と規模で影響が強まる</b>　社名も人の名前も、多くの人に知られ表に出るほど、また売上や事業の規模が大きくなるほど、名前の吉凶の働きが強く表れます。小さいうちは目立たなかった名前の問題も、通販やSNSで露出が増え、取引が広がるにつれて表に出やすくなります。</li>
+    <li><b>縦分離名・横分離名の人</b>　字が左右や上下に割れる名前は、本人だけでなく組織を真っ二つに割る（分裂・崩壊させる）作用を持つとされ、共同経営や事業提携の相手、採用では注意が必要です。</li>
+   </ul></section>`;
+  box.innerHTML = verdict + h; bindHoujin();
+}
+function bindHoujin(){
+  document.querySelectorAll('[data-hn]').forEach(el=>el.addEventListener('change',()=>{ HSTATE.ov.n[el.dataset.hn]=el.value; renderHoujin(); }));
+  document.querySelectorAll('[data-hsel]').forEach(el=>el.addEventListener('change',()=>{ HSTATE.ov.sel[el.dataset.hsel]=Number(el.value); delete HSTATE.ov.n[el.dataset.hsel]; renderHoujin(); }));
+}
+{
+  const run = ()=>{ HSTATE={ov:{n:{},sel:{}}}; renderHoujin(); };
+  document.getElementById('hgo').addEventListener('click', run);
+  document.getElementById('hname').addEventListener('keydown',e=>{ if(e.isComposing||e.keyCode===229) return; if(e.key==='Enter') run(); });   // 日本語入力の変換確定のEnterでは動かさない
+  const syncYago = ()=>{
+    const y = document.getElementById('hkaku').value==='__yago';
+    document.getElementById('hpos-lbl').style.display = y ? 'none' : '';
+    document.getElementById('hname-lbl').textContent = y ? '屋号・店名・商品名' : '社名（法人格を除いた部分）';
+    document.getElementById('hname').placeholder = y ? '例 さくら工房' : '例 山田商事';
+    document.getElementById('hnote').textContent = y
+      ? '個人事業主の屋号・店名・商品名を、法人格を足さずに鑑定します。姓や「〇〇事務所」「〇〇商店」「〇〇室」などの業種名も含めて、実際に使う名称全体を入れてください（講義の例：「高田〇〇室」は姓と「室」を含めた全体で判定）。登記しないため、！や♡などの記号も画数の調整に使えます。'
+      : '登記簿に記載された正式名称（法人格を含む）で鑑定します。法人格が前でも後でも、画数は同じです。';
+  };
+  document.getElementById('hkaku').addEventListener('change', syncYago);
+  for(const id of ['hkaku','hpos']) document.getElementById(id).addEventListener('change', run);
+  document.getElementById('hreset').addEventListener('click',()=>{
+    document.getElementById('hname').value=''; document.getElementById('hkaku').value='株式会社'; document.getElementById('hpos').value='pre'; syncYago();
+    HSTATE={ov:{n:{},sel:{}}}; document.getElementById('hresult').innerHTML=''; document.getElementById('hname').focus();
+  });
+}
 
 /* ================= 字典検索 ================= */
 let qLimit=100;
@@ -1598,7 +1842,7 @@ applyTheme(THEME);
 document.querySelectorAll('#theme button').forEach(b=>b.addEventListener('click',()=>{ THEME=b.dataset.m; LS.set('theme',THEME); applyTheme(THEME); }));
 
 /* ================= タブ & スワイプ切り替え ================= */
-const TABS = ['kantei', 'search', 'kaku'];
+const TABS = ['kantei', 'houjin', 'search', 'kaku'];
 let currentTabIdx = 0;
 let isAnimating = false;
 
